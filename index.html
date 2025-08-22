@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Química - Substâncias e Reações</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #3b82f6;
+            --secondary: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--dark);
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .chemical-structure {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+        
+        .periodic-element {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            margin: 5px;
+            text-align: center;
+            line-height: 60px;
+            border-radius: 50%;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .metal { background-color: #f59e0b; }
+        .nonmetal { background-color: #10b981; }
+        .metalloid { background-color: #64748b; }
+        .noble-gas { background-color: #3b82f6; }
+        .halogen { background-color: #8b5cf6; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <header class="bg-gradient-to-r from-blue-500 to-emerald-500 text-white py-12 px-4">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl font-bold mb-4">Guia de Química</h1>
+            <p class="text-xl opacity-90">Entenda substâncias iônicas, moleculares e reações químicas</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto py-8 px-4">
+        <div class="flex flex-wrap justify-center mb-8">
+            <button onclick="showTab('ionic')" class="tab-btn bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-t-lg mx-1 focus:outline-none">Substâncias Iônicas</button>
+            <button onclick="showTab('molecular')" class="tab-btn bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-t-lg mx-1 focus:outline-none">Substâncias Moleculares</button>
+            <button onclick="showTab('redox')" class="tab-btn bg-purple-500 hover:bg-purple-600 text-white px-6 py-2 rounded-t-lg mx-1 focus:outline-none">Oxidação-Redução</button>
+            <button onclick="showTab('reactivity')" class="tab-btn bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-t-lg mx-1 focus:outline-none">Reatividade dos Metais</button>
+        </div>
+
+        <!-- Ionic Substances Tab -->
+        <div id="ionic" class="tab-content active bg-white rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-bold text-blue-600 mb-6">Substâncias Iônicas</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">O que são?</h3>
+                    <p class="mb-4 text-gray-700">
+                        As substâncias iônicas são compostas por íons positivos (cátions) e íons negativos (ânions) que se mantêm unidos por forças eletrostáticas, conhecidas como ligações iônicas.
+                    </p>
+                    <p class="mb-4 text-gray-700">
+                        Elas são formadas quando um metal doa elétrons para um não-metal, criando íons com cargas opostas que se atraem. O resultado é uma estrutura cristalina tridimensional.
+                    </p>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-semibold text-blue-700 mb-2">Características principais:</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Altos pontos de fusão e ebulição</li>
+                            <li>São sólidas à temperatura ambiente</li>
+                            <li>Conduzem eletricidade quando dissolvidas ou fundidas</li>
+                            <li>São geralmente solúveis em solventes polares como água</li>
+                            <li>Apresentam estrutura cristalina definida</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://placehold.co/600x400" alt="Diagrama de uma estrutura cristalina iônica mostrando íons positivos e negativos organizados em padrão geométrico" class="rounded-lg mb-4">
+                        
+                        <div class="bg-white p-4 rounded-lg shadow-md absolute -bottom-4 right-0 left-0 mx-auto w-5/6">
+                            <p class="text-sm italic text-gray-600">Estrutura cristalina de um composto iônico mostrando a organização geométrica dos íons</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4">Exemplos:</h3>
+            
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-blue-600 mb-2">Cloreto de Sódio (NaCl)</h4>
+                    <p class="text-sm text-gray-600">Sal de cozinha, formado por íons Na⁺ e Cl⁻</p>
+                </div>
+                
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-blue-600 mb-2">Fluoreto de Cálcio (CaF₂)</h4>
+                    <p class="text-sm text-gray-600">Usado na indústria de vidro e cerâmica</p>
+                </div>
+                
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-blue-600 mb-2">Óxido de Magnésio (MgO)</h4>
+                    <p class="text-sm text-gray-600">Refratário e antiácido estomacal</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Molecular Substances Tab -->
+        <div id="molecular" class="tab-content bg-white rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-bold text-emerald-600 mb-6">Substâncias Moleculares</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">O que são?</h3>
+                    <p class="mb-4 text-gray-700">
+                        Substâncias moleculares são formadas pela ligação covalente entre átomos não-metálicos, resultando em moléculas discretas mantidas juntas por forças intermoleculares.
+                    </p>
+                    <p class="mb-4 text-gray-700">
+                        Ao contrário dos compostos iônicos, nas substâncias moleculares os elétrons são compartilhados entre os átomos, não transferidos.
+                    </p>
+                    
+                    <div class="bg-emerald-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-semibold text-emerald-700 mb-2">Características principais:</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Baixos pontos de fusão e ebulição (tendência)</li>
+                            <li>Podem ser sólidas, líquidas ou gasosas à temperatura ambiente</li>
+                            <li>Não conduzem eletricidade (em geral)</li>
+                            <li>Muitas são insolúveis em água (apolares)</li>
+                            <li>Formam moléculas discretas com fórmulas específicas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://placehold.co/600x400" alt="Representação molecular de água (H₂O) mostrando átomos de oxigênio e hidrogênio conectados covalentemente" class="rounded-lg mb-4">
+                        
+                        <div class="bg-white p-4 rounded-lg shadow-md absolute -bottom-4 right-0 left-0 mx-auto w-5/6">
+                            <p class="text-sm italic text-gray-600">Molécula de água (H₂O) com ligações covalentes entre oxigênio e hidrogênio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4">Exemplos:</h3>
+            
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-emerald-600 mb-2">Água (H₂O)</h4>
+                    <p class="text-sm text-gray-600">Molécula polar essencial para a vida</p>
+                </div>
+                
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-emerald-600 mb-2">Dióxido de Carbono (CO₂)</h4>
+                    <p class="text-sm text-gray-600">Gás essencial para a fotossíntese</p>
+                </div>
+                
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-emerald-600 mb-2">Glicose (C₆H₁₂O₆)</h4>
+                    <p class="text-sm text-gray-600">Açúcar simples importante no metabolismo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Redox Reactions Tab -->
+        <div id="redox" class="tab-content bg-white rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-bold text-purple-600 mb-6">Reações de Oxidação-Redução</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">O que são?</h3>
+                    <p class="mb-4 text-gray-700">
+                        Reações de oxidação-redução (ou redox) são processos químicos que envolvem a transferência de elétrons entre espécies químicas.
+                    </p>
+                    <p class="mb-4 text-gray-700">
+                        Nestas reações ocorrem simultaneamente dois processos: oxidação (perda de elétrons) e redução (ganho de elétrons).
+                    </p>
+                    
+                    <div class="bg-purple-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-semibold text-purple-700 mb-2">Princípios básicos:</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Oxidação:</strong> aumento do estado de oxidação (perda de elétrons)</li>
+                            <li><strong>Redução:</strong> diminuição do estado de oxidação (ganho de elétrons)</li>
+                            <li>Sempre ocorrem simultaneamente (uma espécie oxida, outra reduz)</li>
+                            <li>Envolvem mudanças nos estados de oxidação dos elementos</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 class="font-semibold mb-2">Agentes:</h4>
+                    <div class="grid grid-cols-2 gap-2 mb-4">
+                        <div class="bg-purple-100 p-3 rounded-lg">
+                            <strong class="text-purple-700">Agente oxidante</strong>
+                            <p class="text-sm">Substância que causa oxidação (ela própria se reduz)</p>
+                        </div>
+                        <div class="bg-purple-100 p-3 rounded-lg">
+                            <strong class="text-purple-700">Agente redutor</strong>
+                            <p class="text-sm">Substância que causa redução (ela própria se oxida)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://placehold.co/600x400" alt="Diagrama de uma reação redox mostrando transferência de elétrons entre ferro e oxigênio para formar ferrugem" class="rounded-lg mb-4">
+                        
+                        <div class="bg-white p-4 rounded-lg shadow-md absolute -bottom-4 right-0 left-0 mx-auto w-5/6">
+                            <p class="text-sm italic text-gray-600">Exemplo: formação de ferrugem (óxido de ferro) através de reação redox</p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full mt-6 bg-yellow-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-yellow-700 mb-2">Exemplo Prático:</h4>
+                        <p class="text-sm text-gray-700 mb-2">Reação entre zinco e ácido clorídrico:</p>
+                        <div class="bg-white p-3 rounded">
+                            <p class="chemical-structure text-center">Zn + 2HCl → ZnCl₂ + H₂</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">
+                            Zn oxida (0 → +2), H reduz (+1 → 0)
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4">Aplicações:</h3>
+            
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-purple-600 mb-2">Pilhas e baterias</h4>
+                    <p class="text-sm text-gray-600">Conversão de energia química em elétrica</p>
+                </div>
+                
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-purple-600 mb-2">Coroção metálica</h4>
+                    <p class="text-sm text-gray-600">Formação de ferrugem em estruturas</p>
+                </div>
+                
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-purple-600 mb-2">Fotossíntese</h4>
+                    <p class="text-sm text-gray-600">Processo fundamental nas plantas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metal Reactivity Tab -->
+        <div id="reactivity" class="tab-content bg-white rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-bold text-amber-600 mb-6">Reatividade dos Metais</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">O que é?</h3>
+                    <p class="mb-4 text-gray-700">
+                        A reatividade dos metais refere-se à tendência que um metal tem de perder elétrons e formar íons positivos (cátions), reagindo com outras substâncias como oxigênio, água ou ácidos.
+                    </p>
+                    <p class="mb-4 text-gray-700">
+                        Essa propriedade varia muito entre os diferentes metais e é fundamental para entender seu comportamento químico e aplicações práticas.
+                    </p>
+                    
+                    <div class="bg-amber-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-semibold text-amber-700 mb-2">Fatores que influenciam:</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Energia de ionização (para perder elétrons)</li>
+                            <li>Raio atômico (tamanho do átomo)</li>
+                            <li>Eletronegatividade (tendência a atrair elétrons)</li>
+                            <li>Potencial padrão de redução</li>
+                        </ul>
+                    </div>
+                    
+                    <h4 class="font-semibold mb-2">Série de reatividade:</h4>
+                    <p class="text-sm text-gray-600 mb-3">
+                        Os metais podem ser ordenados em uma série de reatividade, onde os mais reativos aparecem primeiro:
+                    </p>
+                    <div class="bg-white border border-amber-200 rounded-lg p-3 mb-4">
+                        <p class="text-center font-mono">
+                            K > Na > Ca > Mg > Al > Zn > Fe > Sn > Pb > Cu > Hg > Ag > Au
+                        </p>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        Metais mais reativos deslocam os menos reativos de seus compostos em reações de deslocamento.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://placehold.co/600x400" alt="Experimento mostrando diferentes metais reagindo com ácido para demonstrar variação na reatividade" class="rounded-lg mb-4">
+                        
+                        <div class="bg-white p-4 rounded-lg shadow-md absolute -bottom-4 right-0 left-0 mx-auto w-5/6">
+                            <p class="text-sm italic text-gray-600">Experimento demonstrando a reatividade relativa de diferentes metais</p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full mt-6 bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-blue-700 mb-2">Exemplo de Reação:</h4>
+                        <p class="text-sm text-gray-700 mb-2">Magnésio com ácido clorídrico:</p>
+                        <div class="bg-white p-3 rounded">
+                            <p class="chemical-structure text-center">Mg + 2HCl → MgCl₂ + H₂↑</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">
+                            Reação vigorosa (Mg é muito reativo)
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4">Aplicações e exemplos:</h3>
+            
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-amber-600 mb-2">Proteção contra corrosão</h4>
+                    <p class="text-sm text-gray-600">Galvanização usando zinco (mais reativo que ferro)</p>
+                </div>
+                
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-amber-600 mb-2">Extração de metais</h4>
+                    <p class="text-sm text-gray-600">Alumínio obtido por eletrólise devido à alta reatividade</p>
+                </div>
+                
+                <div class="card bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-bold text-amber-600 mb-2">Jóias</h4>
+                    <p class="text-sm text-gray-600">Ouro e platina usados por sua baixa reatividade</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-semibold text-gray-700 mb-3">Demonstração visual:</h4>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <div class="periodic-element metal">K</div>
+                    <div class="periodic-element metal">Na</div>
+                    <div class="periodic-element metal">Ca</div>
+                    <div class="periodic-element metal">Mg</div>
+                    <div class="periodic-element metal">Al</div>
+                    <div class="periodic-element metal">Zn</div>
+                    <div class="periodic-element metal">Fe</div>
+                    <div class="periodic-element metal">Cu</div>
+                    <div class="periodic-element metal">Ag</div>
+                    <div class="periodic-element metal">Au</div>
+                </div>
+                <p class="text-xs text-center text-gray-500 mt-2">
+                    Ordem decrescente de reatividade (esquerda para direita)
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 px-4">
+        <div class="container mx-auto text-center">
+            <p>© 2023 Guia de Química - Todos os direitos reservados</p>
+            <p class="text-sm opacity-75 mt-2">Um recurso educacional sobre substâncias químicas e reações</p>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update active button style
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'bg-emerald-600', 'bg-purple-600', 'bg-amber-600');
+                btn.classList.add('bg-blue-500', 'bg-emerald-500', 'bg-purple-500', 'bg-amber-500');
+            });
+            
+            // Highlight current button
+            const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => 
+                btn.textContent.toLowerCase().includes(tabId.substring(0,3))
+            );
+            
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-blue-500', 'bg-emerald-500', 'bg-purple-500', 'bg-amber-500');
+                
+                if (tabId === 'ionic') activeBtn.classList.add('bg-blue-600');
+                if (tabId === 'molecular') activeBtn.classList.add('bg-emerald-600');
+                if (tabId === 'redox') activeBtn.classList.add('bg-purple-600');
+                if (tabId === 'reactivity') activeBtn.classList.add('bg-amber-600');
+            }
+        }
+        
+        // Initialize first tab as active and highlight its button
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstBtn = document.querySelector('.tab-btn');
+            firstBtn.classList.remove('bg-blue-500');
+            firstBtn.classList.add('bg-blue-600');
+        });
+    </script>
+</body>
+</html>
